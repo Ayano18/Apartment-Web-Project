@@ -452,7 +452,7 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 
 - **Owner withdrawal** and **Owner added money** are neither expenses nor income.
 - A withdrawal needs Financial approval, and all admins are notified.
-- DAMS warns if a withdrawal would leave less than the deposits and credits held for tenants.
+- DAMS warns if a withdrawal would leave less than the money held for others: deposits, credits, payments for reservations that have not started, and unidentified money.
 
 ## Expenses functions
 
