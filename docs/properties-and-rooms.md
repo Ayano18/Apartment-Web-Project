@@ -1,12 +1,12 @@
 # Properties & Rooms Module
 
-The complete design of the Properties & Rooms module of DAMS (Dormitory and Apartment Management System), as of December 25, 2026.
+The complete design of the Properties & Rooms module of DAMS (Dormitory and Apartment Management System), as of December 29, 2026.
 
-**Status:** design agreed for now and open to revision. Nothing in this module has been built yet, and no design questions are open.
+**Status:** design final for now, approved by the project owner on December 29, 2026. It may be revised later. Nothing in this module has been built yet. This document includes every fix from the [design review](design-review.md).
 
 ## Background
 
-Read this section first if you are new to the project, whether you are a teammate or an AI assistant.
+Read this section first if you are new to the project, whether you are a person or an AI assistant.
 
 DAMS is a web system for owners of dormitories and apartments in the Philippines. It is a student capstone project. Each owner has their own installation. The technology and coding rules are in [tech-stack.md](tech-stack.md).
 
@@ -26,13 +26,13 @@ Being an admin does not include the right to approve everything. Major changes a
 |---|---|
 | **Financial** | Payment corrections, special refunds, expenses, refund rules |
 | **Property** | Rates, adding or archiving rooms and buildings, beds and capacity, Not available for rent |
-| **Tenancy** | Ending a contract early, evictions |
+| **Tenancy** | Ending a contract early, evictions, voiding a stay |
 
 An admin may cover several areas or none. Every area always has at least one active admin, so an owner who is the only admin covers all three.
 
 ### Rules for the whole system
 
-1. **Nothing is deleted.** Records are edited, archived or deactivated. The only exception is a tenant's ID photo, which is erased after a set period.
+1. **Nothing is deleted.** Records are edited, archived or deactivated. The only exception is personal data that DAMS removes by itself after a set time. See [Keeping and removing personal data](foundation.md#keeping-and-removing-personal-data).
 2. **Issued bills, payments and receipts never change.** Mistakes are fixed with a separate, linked entry that states the reason.
 3. **Every action is recorded** in the activity log with the person, date and time.
 4. **Security, integrity and consistency come first** when a rule has to be chosen.
@@ -45,7 +45,7 @@ An admin may cover several areas or none. Every area always has at least one act
 | **Daily guest** | A bed spacer who pays per night |
 | **Main tenant** | The person responsible for the bills of a whole room |
 | **Stay** | One tenant in one room or bed, with a start date, an end date and a saved rate |
-| **Rental month** | Exactly 30 days, counted from the tenant's move-in date |
+| **Rental month** | Exactly 30 days, counted from the tenant's move-in date, or from the reserved date if they arrive later |
 | **Archive** | Hide a record from normal lists while keeping its history |
 
 ### Using this document
@@ -113,9 +113,12 @@ Property → Building → Floor → Room → Bed (only in rooms rented by bed)
 | Rental mode | Rent by bed |
 | Capacity and beds | 6 (Bed A to F) |
 | Who may stay | Female-only |
+| Covered by the Rent Control Act | Yes |
 | Stay setting (bed rooms only) | Monthly only, Daily only, or Both |
 | Rates | ₱2,500 per month, ₱250 per night |
 | Availability | Available |
+
+**Covered by the Rent Control Act.** An admin answers Yes or No for each room, using the limits in [legal-basis.md](legal-basis.md#which-rooms-are-covered). Other modules use the answer for rent increases and for ending a stay. The limits depend on the rent, so DAMS asks the admin to check the answer whenever the room's rate changes.
 
 ### Room types
 
@@ -157,6 +160,10 @@ DAMS keeps two separate statuses, because a room can be partly occupied and unde
 | Current tenants | Stay; only new rentals are blocked | The room or bed must be empty |
 | Affected reservations | Handled first, only those inside the period | Handled first |
 
+A room or bed held for a tenant on a [temporary move](tenancy.md#temporary-move) cannot be rented to anyone else, even after its maintenance ends.
+
+For owner's use and staff housing, the admin also enters how many people live there and updates it when that changes. Utilities uses the number, so tenants do not pay for them.
+
 When a maintenance end date passes, DAMS reminds the admins. It never makes the room or bed available by itself.
 
 ## Functions
@@ -174,8 +181,9 @@ When a maintenance end date passes, DAMS reminds the admins. It never makes the 
 | Move a room to another building | Admin | None | Only if the room was never used |
 | Change room type or rental mode | Admin | Property | Room empty, no future reservations |
 | Change the male, female or mixed setting | Admin | Property | Room empty, no future reservations |
+| Change whether the Rent Control Act covers a room | Admin | Property | Reason required |
 | Add beds or raise capacity | Admin | Property | None |
-| Archive a bed | Admin | Property | Bed empty, no future reservations |
+| Archive a bed | Admin | Property | See [Archiving and restoring](#archiving-and-restoring) |
 | Lower a whole room's capacity | Admin | Property | Not below the number of people living there |
 | Change a room or bed rate | Admin | Property | See [Changing a rate](#changing-a-rate) |
 | Mark Under maintenance | Admin | None | Reason and end date |
@@ -191,7 +199,7 @@ When a maintenance end date passes, DAMS reminds the admins. It never makes the 
 ### Adding a room
 
 1. An admin chooses the building, floor and room type. DAMS fills in the rental mode and default capacity.
-2. The admin enters the room number, capacity, who may stay and the rates. For a bed room, the admin also chooses Monthly only, Daily only or Both.
+2. The admin enters the room number, capacity, who may stay, whether the Rent Control Act covers it, and the rates. For a bed room, the admin also chooses Monthly only, Daily only or Both.
 3. DAMS creates the beds for a bed room, such as Bed A to F.
 4. A Property-area admin approves the request, and the room can be rented.
 
@@ -199,8 +207,8 @@ When a maintenance end date passes, DAMS reminds the admins. It never makes the 
 
 1. An admin enters the new rate and chooses who it applies to: **new tenants only**, or **everyone from a future date**. Past dates are not allowed.
 2. DAMS shows every affected bed with its old and new rate. Beds with a special rate keep it when the room's default rate changes.
-3. DAMS warns if an increase for the same tenant is above the cap entered in Settings, or is the second within a year. The admin must then give a reason.
-4. A Property-area admin approves the change, and affected tenants are notified.
+3. DAMS warns if an increase for the same tenant is above the cap entered in Settings, or is the second within a year. The admin must then give a reason. The same check runs when a tenant renews; see [tenancy.md](tenancy.md#contracts).
+4. A Property-area admin approves the change, and affected tenants are notified. A tenant who is told in person signs a copy; see [foundation.md](foundation.md#when-a-notice-does-not-arrive).
 
 When "everyone from a future date" is chosen:
 
@@ -213,14 +221,14 @@ When "everyone from a future date" is chosen:
 ### A broken bed
 
 1. Any staff member reports it in Maintenance and answers whether the bed is still safe to use.
-2. If it is not safe, all admins are notified at once. Staff see a warning if they try to reserve or check someone into that bed.
-3. An admin marks the bed Under maintenance with an end date.
+2. If it is not safe, all admins are notified at once. DAMS blocks new reservations and check-ins for that bed until an admin acts. If it is safe after all, an admin confirms that, with a reason.
+3. If it needs repair, an admin marks the bed Under maintenance with an end date.
 4. Before saving, the admin handles every reservation inside that period: another suitable bed, or a full refund.
 5. When the repair is done, DAMS asks the admins to make the bed available again.
 
 ### Renting a room again after owner's use
 
-This applies to rooms covered by the Rent Control Act, explained in [legal-basis.md](legal-basis.md).
+This applies to rooms marked as covered by the Rent Control Act, explained in [legal-basis.md](legal-basis.md).
 
 1. The owner ends a tenant's stay to use the room personally. The room is marked Not available for rent with the reason "Owner's use".
 2. The law does not allow the owner to rent that room to others for at least one year.
@@ -231,7 +239,10 @@ This applies to rooms covered by the Rent Control Act, explained in [legal-basis
 Nothing in this module is ever deleted.
 
 - Archiving a property or building is one request that covers everything inside it.
-- It is blocked while anyone lives there or has a reservation. DAMS lists who they are.
+- Archiving a bed, room, floor, building or property is blocked while any of these is true. DAMS lists what is still open:
+  - Someone lives there or has a reservation.
+  - A tenant who moved out of it is still Settling, such as when a deposit has not been returned.
+  - A repair or cleaning task is not finished or cancelled.
 - DAMS warns if a staff member would be left with no building.
 - Archived records are hidden from normal lists but stay in history and reports, marked "(archived)".
 - Restoring brings back only what was archived in the same request.
@@ -241,12 +252,12 @@ Nothing in this module is ever deleted.
 ### Making a reservation
 
 1. Front Desk, Management or an admin chooses an exact bed or room and the dates. The guest does not need an account.
-2. DAMS checks that it is free, that the guest matches the male or female setting, and that the room allows that kind of stay.
+2. DAMS checks that it is free and not reported as unsafe, that the guest matches the male or female setting, and that the room allows that kind of stay.
 3. The guest pays in full: **all nights** for a daily stay, or the **first month's rent** for a monthly stay. The deposit is paid on move-in day.
 4. The guest has 24 hours to pay, or until check-in time if that is sooner.
 5. The first cash payment or proof of payment recorded in DAMS gets the bed. The 24 hours is a payment deadline, not a guarantee, and staff must say so.
-6. A bed with uploaded proof stays held until the payment is confirmed or rejected. The reservation counts only once the payment is confirmed.
-7. Someone who pays too late chooses another bed or a full refund.
+6. A bed with uploaded proof stays held until the payment is confirmed or rejected. After a rejection, a new proof from that guest does not hold any bed. They get a bed only when a payment is confirmed or paid in cash. The reservation counts only once the payment is confirmed.
+7. Someone who pays too late chooses another bed or a full refund. Staff are notified, so they can contact the guest.
 
 Each reservation keeps a copy of the refund rules from the day it was made, and they are printed on the reservation slip.
 
@@ -258,10 +269,12 @@ These are the default rules. The owner can change them in Settings.
 |---|---|---|
 | Cancelled early | At least 1 day before: full refund | At least 7 days before: full refund |
 | Cancelled late | First night kept, the rest returned | 50% of the first month's rent returned |
-| Guest does not arrive | Cancelled automatically at check-out time the next day; late rule applies | Not cancelled automatically; staff are reminded after 3 days to follow up |
+| Guest does not arrive | Cancelled automatically at check-out time the next day; late rule applies | Rent still starts on the reserved date. Staff are reminded after 3 days to follow up, and may cancel after 7 days without contact; late rule applies |
 
+- **The days are counted back from check-in time.** If check-in is at 2 PM on March 10, a daily guest can cancel with a full refund until 2 PM on March 9.
 - **Refunds that follow the rules** need no approval. Anything extra needs a reason and Financial approval.
 - **Changing dates** is free before the cancellation deadline, and any price difference is paid or returned. After the deadline, it counts as a late cancellation and a new reservation, with the refundable amount used as credit.
+- **A monthly guest who arrives late** gets no free days, because the first rental month starts on the reserved date. The bed is held no longer than the month already paid.
 - **When the owner is at fault**, the guest chooses another suitable bed or a full refund. No approval is needed if DAMS has proof, such as the bed being marked Under maintenance. Otherwise it needs Financial approval.
 
 ### Daily stays
@@ -275,6 +288,8 @@ These are the default rules. The owner can change them in Settings.
 **Moving a late reservation.** Ana pays ₱750 for 3 nights from March 10. On March 10, before checking in, she asks to move to March 20. The deadline has passed, so ₱250 for the first night is kept and ₱500 becomes credit. The new 3-night reservation costs ₱750, so she pays ₱250.
 
 **Cancelling a monthly reservation.** Ben pays ₱3,000, the first month's rent, for a room from June 1. If he cancels on May 20, he gets ₱3,000 back. If he cancels on May 29, he gets ₱1,500 back.
+
+**Arriving late.** Ana pays for a bed from June 1 but arrives on June 25. Her first rental month is still June 1 to June 30, so her next rent starts on July 1.
 
 **A bed under maintenance.** Bed C breaks on March 8 and is expected back on March 12. Ana's reservation for March 10 to 12 must be handled. Bea's reservation for March 25 stays. If the end date is later moved to March 28, Bea's reservation must be handled too.
 
@@ -296,6 +311,8 @@ These are the default rules. The owner can change them in Settings.
 | No automatic return from maintenance | The bed might still be broken |
 | Whole-room rent is a flat rate | Bills stay simple, and extra water or electricity use is handled in Utilities |
 | Requests are checked again at approval | A guest who reserved in the meantime must not lose their bed |
+| Archiving waits until everything is settled | A deposit or repair could otherwise be forgotten in a hidden record |
+| A second proof does not hold the bed | A guest could otherwise block a bed for free with one false proof after another |
 | Refund rules are saved with each reservation | Later changes cannot affect a guest who already paid |
 
 ## Connections with other modules
@@ -307,10 +324,10 @@ These are the default rules. The owner can change them in Settings.
 | Tenants | Provides the person's record, sex and warnings |
 | Room Assignments | Places tenants in rooms and beds, which determines occupancy; uses the item checklist for each room or bed |
 | Billing | Uses the rate saved for each stay |
-| Utilities | Connects meters and charging methods to buildings and rooms |
+| Utilities | Connects meters and charging methods to buildings and rooms; uses the number of people in owner and staff rooms |
 | Maintenance | Reports unsafe rooms and beds |
-| Settings | Stores refund rules, check-in and check-out times, the 24-hour payment limit, the no-show waiting time and the rent increase cap |
-| Notifications | Sends rate changes, maintenance reminders and no-show reminders |
+| Settings | Stores refund rules, check-in and check-out times, the 24-hour payment limit, the no-show waiting times and the rent increase cap |
+| Notifications | Sends rate changes, maintenance reminders, no-show reminders and lost reservations |
 | Reports | Shows totals for each property and for the whole business |
 
 The legal basis for the rent, deposit and refund rules is in [legal-basis.md](legal-basis.md).

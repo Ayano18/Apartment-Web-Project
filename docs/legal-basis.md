@@ -6,7 +6,7 @@ The Philippine laws behind the rental and money rules in DAMS (Dormitory and Apa
 
 DAMS is a record-keeping and management system. It does not give legal or tax advice. The property owner is responsible for following the law, and policies such as deposits, due dates and refunds can be adjusted in the system.
 
-This document is the project team's own research. It has not been reviewed by a lawyer or an accountant.
+This document is the project's own research. It has not been reviewed by a lawyer or an accountant.
 
 **Status labels**
 
@@ -25,7 +25,7 @@ The Rent Control Act of 2009 (Republic Act No. 9653) covers residential units, i
 | Metro Manila and other highly urbanized cities | Up to ₱10,000 |
 | All other areas | Up to ₱5,000 |
 
-The regulation period and covered amounts can be changed by later government resolutions, so the current limits must be confirmed with the Department of Human Settlements and Urban Development (DHSUD). In this document, a **covered room** is a room under this Act.
+The regulation period and covered amounts can be changed by later government resolutions, so the current limits must be confirmed with the Department of Human Settlements and Urban Development (DHSUD). In this document, a **covered room** is a room under this Act. In DAMS, an admin records Yes or No for each room.
 
 ## Rent and billing
 
@@ -36,6 +36,7 @@ The regulation period and covered amounts can be changed by later government res
 | One rental month is exactly 30 days | No basis found. It results in slightly more than 12 rent payments in a calendar year | Needs advice |
 | Rent for a month is not returned once any day of it is used, unless the owner is at fault | Civil Code, Article 1306 (freedom to agree on terms), limited by Article 1229 (courts may reduce an unfair penalty) [2] | Contract term |
 | Late cancellation of a monthly reservation returns 50% of the rent paid | Same as above | Contract term |
+| The first rental month starts on the reserved date, even if the tenant arrives later | Same as above | Contract term |
 | Days when a room cannot be used are credited or returned | Civil Code, Articles 1654, 1655 and 1658: the owner must keep the room fit for use; rent may be reduced or suspended in certain cases [2] | Supported |
 | A tenant with several unpaid bills may choose which one to pay | Civil Code, Article 1252 [2] | Supported |
 
@@ -54,20 +55,22 @@ The regulation period and covered amounts can be changed by later government res
 
 | DAMS rule | Legal basis | Status |
 |---|---|---|
-| DAMS warns when an increase for the same tenant is above the cap entered in Settings | RA 9653, Sections 4 and 6: the government may set a yearly limit [1] | Supported |
+| DAMS warns when an increase for the same tenant is above the cap entered in Settings, also when a contract is renewed | RA 9653, Sections 4 and 6: the government may set a yearly limit [1] | Supported |
 | DAMS warns about a second increase within one year | RA 9653, Section 4: rooms and bed spaces rented to students may be increased only once a year [1] | Supported |
 | A new tenant may be given a new rate | RA 9653, Section 4: the owner may set the starting rent when a unit becomes vacant [1] | Supported |
 
-**The cap must be checked every year.** A rental guide updated on December 18, 2026 reports a cap of 2.3% for 2025 and 1% for 2026 for units up to ₱10,000 a month. It says the current resolution ends on December 31, 2026 and that no cap for 2027 had been announced. [4] The resolution itself was not available to the team.
+**The cap must be checked every year.** A rental guide updated on December 18, 2026 reports a cap of 2.3% for 2025 and 1% for 2026 for units up to ₱10,000 a month. It says the current resolution ends on December 31, 2026 and that no cap for 2027 had been announced. [4] The text of the resolution itself could not be found.
 
 ## Ending a stay
 
 | DAMS rule | Legal basis | Status |
 |---|---|---|
-| DAMS records evictions but never evicts a tenant | Civil Code, Article 1673, and RA 9653, Section 9: ejectment goes through the courts [1][2] | Supported |
+| DAMS records evictions, with the court document, but never evicts a tenant | Civil Code, Article 1673, and RA 9653, Section 9: ejectment goes through the courts [1][2] | Supported |
 | Admins get a stronger alert at two unpaid rent bills | An early warning only. RA 9653, Section 9 makes three months of unpaid rent a ground for ejectment [1] | Supported |
 | An owner who needs a covered room for personal use must give three months' notice after the lease has expired | RA 9653, Section 9. The owner also may not rent the room to others for at least one year [1] | Supported |
 | Repairs are a reason to end a covered stay only with an official condemnation order | RA 9653, Section 9 [1] | Supported |
+| A tenant may leave a dangerous room at once, without notice or approval first | Civil Code, Article 1660: the tenant may end the lease at once, by telling the owner, if the place is a serious and immediate danger to life or health [2] | Supported |
+| If an admin finds that the room was not dangerous, the unused rent is not returned | No basis found for who decides when the two sides disagree | Needs advice |
 | A stay ends if the tenant dies, and the deposit is released only to a proven representative of the heirs | Civil Code, Article 1311: contracts generally pass to the heirs, with exceptions [2] | Contract term |
 | A room is declared abandoned only after 30 days without contact, unpaid rent, three contact attempts and a written final notice | Law-firm commentary only: abandonment must be established before belongings are handled [5] | Needs advice |
 
@@ -91,7 +94,7 @@ The regulation period and covered amounts can be changed by later government res
 | The owner pays for shared areas in buildings with room meters | Same commentary: shared-area charges need a separate meter or a written agreement [6] | Needs advice |
 | Tenants can see the readings, rate and full calculation | Same commentary: tenants should receive the bill and the computation [6] | Needs advice |
 
-The commentary cites Energy Regulatory Commission (ERC) resolutions, but the team could not confirm them. ERC should be asked about electricity, and the local water provider about water.
+The commentary cites Energy Regulatory Commission (ERC) resolutions, but these could not be confirmed. ERC should be asked about electricity, and the local water provider about water.
 
 ## Receipts and taxes
 
@@ -109,8 +112,11 @@ An accountant should confirm when the owner must issue an invoice, including for
 4. How electricity and water are charged, and who pays for shared areas.
 5. The stay ends if the tenant dies.
 6. When staff may enter the room: scheduled visits, at least 24 hours' notice for visits the owner needs, and immediate entry in an emergency.
+7. The tenant's email address, if they want a portal account.
 
-The late cancellation rule must be printed on the **reservation slip**, because a tenant pays to reserve before signing the contract.
+The late cancellation rule, and the rule that rent starts on the reserved date, must be printed on the **reservation slip**, because a tenant pays to reserve before signing the contract.
+
+Data privacy, website rules and the checks before publishing DAMS are in [legal-checklist.md](legal-checklist.md).
 
 ## Questions for professionals
 
@@ -122,18 +128,19 @@ The late cancellation rule must be printed on the **reservation slip**, because 
 5. What steps are required before a room is declared abandoned and belongings are moved?
 6. Who may receive a deceased tenant's deposit, and what proof is enough?
 7. When may staff enter an occupied room without permission, and is 24 hours' notice enough for other visits?
+8. If a tenant leaves because a room is dangerous and the owner disagrees, may the owner keep the unused rent, and what proof is needed?
 
 **ERC and the local water provider**
 
-8. May an owner charge tenants using room meters, and how may shared areas be charged?
+9. May an owner charge tenants using room meters, and how may shared areas be charged?
 
 **Accountant or the Bureau of Internal Revenue (BIR)**
 
-9. When must the owner issue an invoice for rent, and is one needed for a deposit?
-10. Which receipts are accepted for business expenses?
-11. How should owner withdrawals be recorded?
+10. When must the owner issue an invoice for rent, and is one needed for a deposit?
+11. Which receipts are accepted for business expenses?
+12. How should owner withdrawals be recorded?
 
-Questions 10 and 11 have not been researched by the team. Whether an owner may cut electricity or water because of unpaid bills is also not researched, and DAMS has no feature for it.
+Questions 11 and 12 have not been researched. Whether an owner may cut electricity or water because of unpaid bills is also not researched, and DAMS has no feature for it.
 
 ## Sources
 

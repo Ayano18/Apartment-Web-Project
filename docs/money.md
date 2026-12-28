@@ -1,12 +1,12 @@
 # Money Modules: Billing, Utilities, Payments and Expenses
 
-The complete design of the four money modules of DAMS (Dormitory and Apartment Management System), as of December 25, 2026.
+The complete design of the four money modules of DAMS (Dormitory and Apartment Management System), as of December 29, 2026.
 
-**Status:** design agreed for now and open to revision. Nothing in these modules has been built yet, and no design questions are open. Some rules still need a lawyer's or an accountant's opinion; see [Still needs advice](#still-needs-advice).
+**Status:** design final for now, approved by the project owner on December 29, 2026. It may be revised later. Nothing in these modules has been built yet. This document includes every fix from the [design review](design-review.md). Some rules still need a lawyer's or an accountant's opinion; see [Still needs advice](#still-needs-advice).
 
 ## Background
 
-Read this section first if you are new to the project, whether you are a teammate or an AI assistant.
+Read this section first if you are new to the project, whether you are a person or an AI assistant.
 
 DAMS is a web system for owners of dormitories and apartments in the Philippines. It is a student capstone project. Each owner has their own installation. The technology and coding rules are in [tech-stack.md](tech-stack.md). Rooms, rates and reservations are in [properties-and-rooms.md](properties-and-rooms.md).
 
@@ -25,21 +25,21 @@ Management, Front Desk, Cashier, Maintenance and Cleaning are starter roles. Adm
 
 ### Approval areas
 
-Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. Most approvals in this document are **Financial approval**. An admin who covers the area may approve their own request, and it is marked "self-approved". Staff may request but never approve.
+Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. Most approvals in this document are **Financial approval**. An admin who covers the area may approve their own request, and it is marked "self-approved". Some money requests always need a second admin; see [foundation.md](foundation.md#sensitive-money-needs-a-second-admin). Staff may request but never approve.
 
 ### Terms
 
 | Term | Meaning |
 |---|---|
 | **Stay** | One tenant in one room or bed, with a start date, an end date and a saved rate |
-| **Rental month** | Exactly 30 days, counted from the tenant's move-in date |
+| **Rental month** | Exactly 30 days, counted from the tenant's move-in date, or from the reserved date if they arrive later |
 | **Month-to-month** | A monthly stay that continues after the contract ends, without a new contract |
 | **Daily guest** | A person who rents a bed per night |
 | **Main tenant** | The person responsible for the bills of a whole room |
 | **Reversal** | A separate entry that cancels a wrong bill or payment. The original stays visible |
 | **Credit** | Tenant money, or an amount in the tenant's favor, used on a later bill |
 | **Company bill** | The bill from the electric or water company to the owner |
-| **Covered room** | A room under the Rent Control Act; see [legal-basis.md](legal-basis.md) |
+| **Covered room** | A room marked as covered by the Rent Control Act; see [legal-basis.md](legal-basis.md) |
 
 ### Using this document
 
@@ -99,7 +99,7 @@ Company bill → Utilities → Billing → Payments → cash and account checks
 2. **Final records never change.** Issued bills, confirmed payments, receipts and approved expenses cannot be edited or deleted, even by an admin.
 3. **Corrections are new entries.** They need a reason and are dated the day they are made, so past reports do not change. A corrected payment keeps the real date the tenant paid.
 4. **All or nothing.** A payment, its receipt and the balance change are saved together, or none of them is saved.
-5. **No duplicates.** There can be only one rent bill for each stay and rental month, and a double click cannot save a payment twice.
+5. **No duplicates.** There can be only one rent bill for each stay and rental month, not counting reversed or cancelled ones, and a double click cannot save a payment twice.
 6. **Income is only money the owner has earned.** Deposits, credits and unidentified money are shown separately.
 7. **Separate jobs.** Issuing bills, receiving cash and approving are given to different roles. If one person does several steps, the transaction is marked "same person" for an admin to review.
 8. **Nobody handles their own money records.** Staff who are also tenants cannot act on their own bills, payments or refunds.
@@ -113,7 +113,7 @@ Company bill → Utilities → Billing → Payments → cash and account checks
 
 ### Rental month
 
-- A rental month is exactly 30 days from move-in. A contract of 6 months is 180 days.
+- A rental month is exactly 30 days from move-in, or from the reserved date if the tenant arrives later. A contract of 6 months is 180 days.
 - One day of rent is the monthly rent ÷ 30.
 - Each tenant has their own billing dates, which move slightly through the year.
 
@@ -127,7 +127,7 @@ Example of a stay that starts on December 22, 2026:
 
 ### Billing dates
 
-DAMS issues rent bills automatically from the signed contract. For the month starting January 21:
+DAMS issues rent bills automatically from the signed contract. Deposits and unpaid balances from before DAMS was installed are entered once as [opening records](foundation.md#opening-records). For the month starting January 21:
 
 | Date | What happens |
 |---|---|
@@ -153,23 +153,23 @@ The date on the signed move-out checklist is the proof of when the tenant left.
 
 | Situation | Result |
 |---|---|
-| Transfer to a more expensive room | The tenant pays (new rent − old rent) × days left ÷ 30, then the new rent from the next month |
+| Transfer to a more expensive room | The tenant pays (new rent − highest rent already charged for this rental month) × days left ÷ 30, then the new rent from the next month. If the new rent is not higher, nothing is paid |
 | Transfer to a cheaper room | Nothing is returned. The new rent starts the next month |
 | Rent increase, fixed contract | Starts after the contract ends |
 | Rent increase, month-to-month | Starts with the next rental month on or after the chosen date, with at least 30 days' notice |
 | Another occupant becomes the main tenant | Their first rental month and contract start the day after the month already paid. The old main tenant keeps their own unpaid bills and deposit settlement |
 | Daily guest becomes a monthly tenant | Unused paid nights become credit toward the first month |
 
-A transfer does not change the billing dates or the contract end date. DAMS calculates the difference, and staff cannot type it.
+A transfer does not change the billing dates or the contract end date. DAMS calculates the difference, and staff cannot type it. If money was returned after a transfer the owner caused, DAMS compares with the lower rent instead.
 
 ### When the owner is at fault
 
 | Situation | Result | Approval |
 |---|---|---|
 | Before the stay, such as a broken bed | Full refund, or another suitable bed | None if DAMS has proof, such as the bed being marked Under maintenance. Otherwise Financial |
-| During the stay, the tenant must leave | Unused days or nights are returned | Financial |
+| During the stay, the tenant must leave because of the owner, such as a room that an admin agrees was dangerous | Unused days or nights are returned | Financial |
 | The owner ends the stay in the middle of a paid month | Unused days are returned. DAMS first suggests the last day of the paid month | Financial, plus Tenancy approval to end the stay |
-| The room cannot be used for some days, and the tenant stays | A temporary room is offered first. If there is none or it is declined, the tenant gets credit on the next rent bill | Financial |
+| The room cannot be used for some days, and the tenant stays | A [temporary room](tenancy.md#temporary-move) is offered first. If there is none or it is declined, the tenant gets credit on the next rent bill | Financial |
 | The owner moves the tenant to a more expensive room | No extra rent until the contract ends | None for the rent |
 | The owner moves the tenant to a cheaper room | The difference is returned | Financial |
 
@@ -185,7 +185,7 @@ A transfer does not change the billing dates or the contract end date. DAMS calc
 | **Tenant does not pay** | Billing continues. Admins are alerted when a bill is Overdue, and more strongly at two unpaid rent bills. Alerts come as one daily list |
 | **Former tenant never pays** | From 90 days after move-out, with contact attempts recorded, the balance may be marked Uncollectible with a reason and Financial approval. The debt stays on record and is never counted as income |
 
-A tenant with overdue bills cannot renew or transfer unless an admin allows it with a reason. Transfers caused by the owner are never blocked.
+A tenant with overdue bills cannot renew, transfer or hand the room to another main tenant unless an admin allows it with a reason. Transfers caused by the owner are never blocked.
 
 ## Deposits
 
@@ -199,8 +199,8 @@ A tenant with overdue bills cannot renew or transfer unless an admin allows it w
 
 **Returning the deposit**
 
-1. **On move-out day:** DAMS returns the deposit minus unpaid bills, new damage, and a held amount equal to the tenant's last utility bill. DAMS calculates the held amount. If the tenant has no past utility bill, it is the average of the latest utility bills of other tenants in the building. If there are none, an admin sets the amount with a reason.
-2. **Within 30 days:** the actual utility bill is settled and the rest is returned. If the bill is higher than the amount held, the tenant owes the difference.
+1. **On move-out day:** DAMS returns the deposit minus unpaid bills, new damage, and a held amount: the tenant's last utility bill × the number of months not billed yet. DAMS calculates it, and it is never more than what is left of the deposit. If the tenant has no past utility bill, DAMS uses the average of the latest utility bills of other tenants in the building. If there are none, an admin sets the amount with a reason.
+2. **Within 30 days:** the actual utility bills are settled and the rest is returned. If they total more than the amount held, the tenant owes the difference.
 
 If nothing is unknown on move-out day, everything is returned that day. The tenant gets a printed breakdown, which includes their share of the bank interest. Only the part kept for unpaid bills or damage becomes income.
 
@@ -226,7 +226,7 @@ For a deceased tenant, the deposit is released only with proof that the receiver
 | Item on the price list, such as a lost key | Front Desk, Management or an admin, at the fixed price | None |
 | Anything else | The same people, with a reason and photo | Financial, before the bill is issued |
 
-- Only admins change the price list.
+- Only admins change the price list, with Financial approval. Without it, an unapproved charge could be added to the list first and then billed.
 - In a shared room, only an identified person is charged. If nobody is identified, the owner pays and records it in Expenses. The cost may be divided only among tenants who admit it.
 - Maintenance staff may mark a repair as possible tenant damage, but Management decides and adds the charge.
 - A tenant may ask an admin to review a charge.
@@ -243,7 +243,7 @@ For a deceased tenant, the deposit is released only with proof that the receiver
 | Reversed | It was wrong and was corrected |
 | Cancelled | The rental month never started |
 
-**Overdue** and **Uncollectible** are separate labels, so a bill can show "Partially paid · Overdue". DAMS sets the statuses and labels. Bills are numbered in order, such as B-2027-00015, and numbers are never reused.
+**Overdue** and **Uncollectible** are separate labels, so a bill can show "Partially paid · Overdue". DAMS sets the statuses and labels. Bills are numbered in order, such as B-2027-00015, and numbers are never reused, even after a [restore](foundation.md#backups).
 
 ## Billing functions
 
@@ -252,7 +252,7 @@ For a deceased tenant, the deposit is released only with proof that the receiver
 | Issue rent bills | DAMS | None | From the signed contract |
 | View bills | Admin, Management, Cashier; Front Desk sees only charges they add | None | Staff: assigned buildings only |
 | Add a damage or lost-item charge | Admin, Management, Front Desk | See [Damage and lost items](#damage-and-lost-items) | |
-| Change the price list | Admin | None | |
+| Change the price list | Admin | Financial | |
 | Set a deposit that is not the default | Admin | None | Zero to two months, with a reason |
 | Request a bill reversal | Admin, Management | Financial | Reason required |
 | Request a special refund or credit, such as for an unusable room | Admin, Management | Financial | Reason required |
@@ -268,7 +268,7 @@ Covers **electricity and water** only. Each building follows one fixed monthly c
 
 ## Ways to charge
 
-An admin chooses one way for each building, separately for electricity and water, and may choose a different one for a specific room.
+An admin chooses one way for each building, separately for electricity and water, and may choose a different one for a specific room, except Shared.
 
 | Way | How the tenant is charged |
 |---|---|
@@ -280,7 +280,16 @@ An admin chooses one way for each building, separately for electricity and water
 
 Changing the way or the fixed amount needs Financial approval and 30 days' notice. It starts with the next utility bill.
 
-**No profit.** The total charged to tenants is never more than the company bill. With a fixed amount, DAMS shows the owner the difference.
+**No profit.** The total charged to tenants is never more than the company bill. If fixed amounts add up to more, DAMS lowers every share by the same percentage. If they add up to less, the owner pays the difference.
+
+**Rooms charged another way in a shared building**
+
+1. The use of rooms with their own meter is taken off the company bill first.
+2. The rest is divided by days among everyone else. This includes people in rooms with a fixed amount or with utilities included in the rent.
+3. People in those rooms pay their fixed amount, or nothing, and the owner pays what is left of their share. A fixed amount above their share is lowered to it.
+4. A room whose tenant pays the company is not counted, because its use is not on this bill.
+
+**Shared** is chosen for a whole building only. In a building with room meters, a room without a meter uses a fixed amount or has utilities included. Otherwise it would pay for the hallway lights too.
 
 ## Monthly steps
 
@@ -298,7 +307,8 @@ Tenants have 7 days to pay. A bill issued on July 1 can be paid until July 7 and
 ## Checks on readings
 
 - DAMS fills in the previous reading.
-- **Blocked:** a reading lower than the last one, or room totals higher than the company bill.
+- **Blocked:** a reading lower than the last one.
+- **Blocked until an admin confirms:** room totals higher than the company bill. Staff read the meters again first. If the readings are correct, an admin confirms them with a reason. DAMS then lowers every share by the same percentage, so the total matches the company bill. Tenants see this in their calculation.
 - **Warning:** use much higher than usual.
 - An admin records a replaced meter.
 
@@ -310,7 +320,9 @@ Tenants have 7 days to pay. A bill issued on July 1 can be paid until July 7 and
 | Whole-room rental | The main tenant. In a shared split, every occupant's days are counted |
 | Whole room with its own meter, moving in or out | Based on a reading taken that day |
 | Transfer | Treated as moving out of one room and into another |
+| Temporary move | By the days in each room. The owner pays the temporary room's share if utilities are included in the tenant's own rent |
 | Daily guests | The owner. Their days are counted in the split |
+| Owner's family and live-in staff who do not pay rent | The owner. Their days are counted in the split |
 | Hallway lights and pump, building with room meters | The owner |
 | Hallway lights and pump, building without room meters | Part of the split |
 
@@ -346,10 +358,10 @@ Electricity and water meters are handled separately. Admins are alerted after tw
 
 1. A proof has one of three states: **Waiting**, **Confirmed** or **Rejected**. The balance changes only when it is confirmed.
 2. Only admins may confirm by default. An admin may give a trusted person the "Confirm GCash and bank payments" permission.
-3. The person types the amount and reference number they see in the **real account**, and DAMS compares them with the proof.
-4. A reference number cannot be reused. One transfer may be divided between tenants, but never for more than the amount received.
+3. The person types the amount, reference number, date and sender's name they see in the **real account**, and DAMS compares them with the proof. A different sender is a warning, because someone else may pay for the tenant.
+4. A reference number cannot be reused. If two tenants send the same number, admins are alerted and an admin decides whose payment it is, even if the first one was already confirmed. One transfer may be divided between tenants, but never for more than the amount received.
 5. If two people act at once, the first decision counts.
-6. The payment date is the day the tenant sent the money.
+6. The payment date is the day the tenant sent the money. A bill is not marked Overdue while a proof that would pay it in full is waiting. If the proof is rejected, the bill becomes Overdue from its normal date. A proof sent after a bill is Overdue does not remove the label until it is confirmed.
 7. Rejecting needs a reason, and the tenant may ask an admin to review it.
 8. Staff and admins are reminded if a proof is not checked after 1 day.
 
@@ -359,7 +371,7 @@ DAMS never asks for a PIN, one-time code or account password. Proof screenshots 
 
 - The owner may have several GCash and bank accounts, each with its own on and off switch.
 - Any admin may switch an account off at once, with a reason. It is hidden from tenants and all admins are notified. Switching the same unchanged account back on needs no approval.
-- Adding an account, or changing its name or number, needs Financial approval.
+- Adding an account, or changing its name or number, needs Financial approval from an admin other than the requester.
 - Proofs sent before an account was switched off can still be confirmed.
 
 ## Applying money
@@ -376,14 +388,20 @@ DAMS never asks for a PIN, one-time code or account password. Proof screenshots 
 
 Unused credit is returned at move-out.
 
-**Reservations.** The first cash payment or proof recorded in DAMS gets the bed. The payment limit is 24 hours, or check-in time if that is sooner. Nobody checks in on an unconfirmed payment.
+**Reservations.** The first cash payment or proof recorded in DAMS gets the bed. After a rejected proof, only a confirmed payment or cash does. The payment limit is 24 hours, or check-in time if that is sooner. Nobody checks in on an unconfirmed payment.
 
 ## Receipts
 
-- Every confirmed payment gets a numbered receipt, printed or shown in the portal. A reprint is marked "Copy".
+- Every confirmed payment gets a numbered receipt, printed or shown in the portal. Numbers are never reused, even after a [restore](foundation.md#backups). A reprint is marked "Copy".
 - It is proof of payment only, not an official BIR document. The owner's BIR invoice number may be added.
-- A minor's guardian may receive bills and receipts by email.
+- A minor's guardian may receive bills, receipts, reversals and overdue notices by email.
 - **If DAMS is down:** staff use a booklet of numbered paper receipts. They enter them later with the paper number, a photo and the real payment date, marked "Recorded late". Admins see skipped numbers.
+
+## Reversing a payment
+
+- The Cashier or an admin requests it with a reason, and an admin who covers Financial approves it.
+- **The tenant is always told**, with the amount, receipt number and reason. This stops someone from reversing a real cash payment and keeping the money.
+- A tenant without an account is told in person, but not by the person who requested the reversal.
 
 ## Returning money
 
@@ -396,7 +414,7 @@ Unused credit is returned at move-out.
 
 | When | Check |
 |---|---|
-| End of each shift | The Cashier types the counted cash first. DAMS then shows the expected total. A difference needs a reason and alerts the admins |
+| End of each shift, or of the day for anyone else who received cash | **Everyone who received cash, including admins,** types their counted cash first. DAMS then shows the expected total. A difference needs a reason and alerts all admins. So does a count that is still missing the next day |
 | Cash is handed over | The receiver confirms the amount |
 | Every move after that | The amount, date and person are recorded for each move: to an admin, the bank (with a photo of the slip), petty cash or an owner withdrawal |
 | Every week | An admin compares GCash and bank payments with the real accounts, one by one. If there are two or more admins, it is not the person who confirmed them |
@@ -418,13 +436,13 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 
 # Expenses
 
-**Every expense needs Financial approval**, whatever the amount. Only approved expenses count in reports.
+**Every expense needs Financial approval**, whatever the amount. Only approved expenses count in the report totals. Emergency expenses still waiting for approval have [their own line](overview.md#what-counts-as-an-expense).
 
 ## Recording an expense
 
 | Situation | What happens |
 |---|---|
-| Normal | Request → approval → spend → add the receipt |
+| Normal | Request → approval → spend → enter the actual cost and the receipt |
 | Emergency | Pay first, record it within 24 hours, then approval. A rejected one stays visible with the reason, and the admins settle it with the person |
 | No receipt | A reason is required, and it is marked "No receipt" |
 | Same amount, date and store | DAMS warns that it may be a duplicate |
@@ -435,23 +453,34 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 - Each expense belongs to a **building**, a **property** or the **whole business**. Shared costs are not split and have their own line in reports.
 - Admins manage the categories: Utilities, Repairs, Supplies, Salaries, Taxes and fees, Other.
 
+## The actual cost
+
+An approval sets the **most** that may be spent. After spending, the person enters the actual cost and uploads the receipt. Until then, the expense shows "Receipt needed" to the admins.
+
+| Actual cost | What happens |
+|---|---|
+| Same as approved | Nothing more |
+| Less | DAMS adds a linked entry for the difference. The unspent money is returned and recorded |
+| More | The extra amount needs a new Financial approval |
+| Nothing was bought | DAMS adds a linked entry for the whole amount, and the money is returned |
+
 ## Where the money comes from
 
 - **Never from tenant payments** in the cashier's drawer.
-- **Petty cash:** a separate fund with a fixed amount, such as ₱2,000. Cash plus approved spending must equal that amount. An admin refills it.
+- **Petty cash:** a separate fund with a fixed amount, such as ₱2,000. Cash plus approved and waiting spending must equal that amount. A rejected expense does not count, so the fund shows as short until it is settled. An admin refills it. Changing the fixed amount needs Financial approval.
 - **Staff's own money:** one expense, marked "To be repaid". It becomes "Repaid" after an admin pays and the person signs. The repayment is not a second expense.
 - **A tenant's own money for an urgent repair:** an admin who covers Financial reviews the receipt and photos. If approved, the tenant chooses cash or credit on the next bill.
 
 ## Corrections
 
-- **Waiting for approval:** may be edited, and changes are logged.
+- **Waiting for approval:** cannot be edited. The person withdraws it and sends a corrected copy, so an admin always approves exactly what they read.
 - **Approved:** reversed with Financial approval, then recorded correctly.
 - **Store refund:** a linked entry on the day the money is received.
 
 ## Owner's money
 
 - **Owner withdrawal** and **Owner added money** are neither expenses nor income.
-- A withdrawal needs Financial approval, and all admins are notified.
+- A withdrawal needs Financial approval from an admin other than the requester, and all admins are notified.
 - DAMS warns if a withdrawal would leave less than the money held for others: deposits, credits, payments for reservations that have not started, and unidentified money.
 
 ## Expenses functions
@@ -480,7 +509,7 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 
 1. Management or an admin requests a reversal with a reason.
 2. An admin who covers Financial approves it.
-3. DAMS adds the reversal. Money already paid becomes credit.
+3. DAMS adds the reversal and tells the tenant, with the reason. Money already paid becomes credit.
 4. A correct bill is issued with a new number.
 
 ### An emergency repair at night
@@ -498,7 +527,11 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 
 **Transfer.** Ana pays ₱3,000 and moves to a ₱4,500 room with 20 days left in her month. She pays (₱4,500 − ₱3,000) × 20 ÷ 30 = ₱1,000.
 
+**Moving back.** Ben pays ₱4,500 for the month and moves to a ₱3,000 room, so nothing is returned. In the same month, he moves to another ₱4,500 room. He already paid ₱4,500, so he pays nothing extra.
+
 **Deposit return.** The deposit is ₱3,000. ₱500 is deducted for a broken window and ₱350 is held for the last utility bill, so ₱2,150 is returned on move-out day. The actual bill is ₱320, so ₱30 more is returned. Bank interest is added separately.
+
+**Two bills still coming.** Ana leaves on June 5, before the bills for May and June are issued. Her last bill was ₱350, so ₱700 is held. The two bills total ₱520, and ₱180 is returned within 30 days.
 
 **Daily guest changing beds.** Ben has 2 nights left at ₱400 and chooses a ₱500 bed. He pays 2 × ₱100 = ₱200 before moving.
 
@@ -506,9 +539,19 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 
 **Room meter.** The company bills ₱6,000 for 500 kWh, or ₱12 per kWh. Room 201 used 50 kWh, or ₱600. Ana stayed 30 days and Bea 10 days, so Ana pays ₱450 and Bea pays ₱150.
 
+**Room meters above the company bill.** The company bills ₱6,000, but the room meters total ₱6,240. The readings are correct, so an admin confirms them. Ana's share of ₱600 becomes ₱600 × 6,000 ÷ 6,240 = ₱576.92.
+
 **Shared bill.** The bill is ₱6,000. Nine tenants stayed 30 days each and daily guests stayed 30 nights in total. That is 300 days at ₱20. Each tenant pays ₱600 and the owner covers ₱600 for the guests.
 
+**Fixed amounts above the bill.** Ten tenants have a fixed ₱300 for water, or ₱3,000 in total. The company bill is ₱2,700, so each pays ₱270.
+
+**One metered room in a shared building.** The bill is ₱6,000. Room 201 has its own meter and used ₱600. The other nine tenants stayed 30 days each and share ₱5,400, so each pays ₱600.
+
+**A live-in caretaker.** The shared bill is ₱6,000. Nine tenants and one caretaker stayed 30 days each, or 300 days at ₱20. Each tenant pays ₱600, and the owner pays ₱600 for the caretaker.
+
 **Missed reading.** The last three months were 48, 50 and 52 kWh, so 50 kWh is billed as an estimate. The next reading shows 95 kWh for both months, so the next bill charges 45 kWh.
+
+**Actual cost.** ₱4,500 is approved for a water pump, but it costs ₱4,200. The receipt is uploaded, ₱300 is returned, and the expense becomes ₱4,200.
 
 **Late correction.** A ₱500 payment made on January 28 was recorded as ₱5,000. The error is found on February 10. January's report does not change. February shows −₱5,000 and +₱500, and the payment still counts as made on January 28.
 
@@ -525,6 +568,7 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 | The deposit is returned in two steps | The tenant gets most of it at once, and the last utility bill is still covered |
 | The Cashier cannot create charges | A person who does both could invent a charge and keep the cash |
 | Cash is counted before the total is shown | The count is honest |
+| Admins count their cash too | Cash taken by an admin would otherwise never be checked |
 | Expenses never use tenant payments | The daily cash count stays correct |
 
 # Settings used by these modules
@@ -543,17 +587,19 @@ Refunds paid from the drawer are part of the expected total. Cash moves are tran
 | Time to record an emergency expense | 24 hours |
 | Set by the owner | Refund rules, rent increase cap, price list, meter reading date, weekly check day, petty cash amount, expense categories |
 
+The refund rules, price list and petty cash amount need Financial approval to change. The full list of settings is in [foundation.md](foundation.md#settings-list).
+
 # Connections with other modules
 
 | Module | Connection |
 |---|---|
 | Users & Roles | Roles, assigned buildings, and permissions to see balances and confirm GCash or bank payments |
-| Approvals | Reversals, expenses, special refunds, unlisted damage charges, owner withdrawals |
+| Approvals | Reversals, expenses, special refunds, unlisted damage charges, owner withdrawals, and changes to the price list or petty cash amount. See [foundation.md](foundation.md#what-needs-approval) |
 | Properties & Rooms | Rates, reservations, refund rules and Under maintenance status |
 | Room Assignments | Start and end of a stay, transfers, contracts and the room checklist |
 | Tenant Portal | Shows bills, receipts and the deposit; receives proofs of payment |
 | Maintenance | Repair costs, possible tenant damage, and the date a room became unusable |
-| Notifications | New and overdue bills, receipts, rejected proofs, cash differences, monthly expense reminders |
+| Notifications | New and overdue bills, receipts, reversals, rejected proofs, cash differences, monthly expense reminders |
 | Reports | Income, expenses, and separate lines for deposits, credits, unidentified money and owner withdrawals |
 
 # Still needs advice

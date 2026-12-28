@@ -2,6 +2,10 @@
 
 A web-based system for dormitory and apartment owners, administrators, and staff to manage tenants, rooms, billing, payments, utilities, expenses, and reports in one place. Tenants get their own accounts to view their room, bills, payment history, and notifications.
 
+> **This is a student project and it is not finished.** Do not use it with real tenants yet. Use only invented names, IDs and payments.
+
+The design of every module is in the [docs](docs/) folder. Start with [docs/foundation.md](docs/foundation.md).
+
 ## Tech stack
 
 | Layer | Technology |
@@ -13,7 +17,7 @@ A web-based system for dormitory and apartment owners, administrators, and staff
 
 Locale: Philippines, ₱ peso, Asia/Manila time.
 
-**Full stack details and team coding rules: [docs/tech-stack.md](docs/tech-stack.md).** Read it before working on any module.
+**Full stack details and coding rules: [docs/tech-stack.md](docs/tech-stack.md).** Read it before working on any module.
 
 ## Project structure
 
@@ -23,7 +27,8 @@ backend/
   app.js               Express app: middleware, sessions, routes
   server.js            Entry point
 frontend/public/       HTML pages, CSS, client-side JS
-database/schema.sql    Database tables
+database/migrations/   Numbered database changes (none yet)
+docs/                  Design of every module, rules and legal notes
 ```
 
 ## Getting started
@@ -34,10 +39,7 @@ database/schema.sql    Database tables
    npm install
    ```
 3. Copy `.env.example` to `.env` and fill in your MySQL password and a `SESSION_SECRET`.
-4. Create the database:
-   ```
-   mysql -u root -p < database/schema.sql
-   ```
+4. Create an empty MySQL database with the name you wrote in `DB_NAME`. The command that creates the tables is added when development starts.
 5. Start the development server:
    ```
    npm run dev
@@ -46,6 +48,6 @@ database/schema.sql    Database tables
 
 ## User roles
 
-- **Admin / Owner**: full access, including properties, rooms, rates, staff accounts, expenses, and reports.
-- **Staff**: tenants, room assignments, meter readings, payments, and maintenance.
-- **Tenant**: their own room, bills, payment history, and notifications.
+- **Admin**: the owner or a business partner. Can open every module. Approves major actions only in the areas they cover: Financial, Property or Tenancy.
+- **Staff**: only what their roles allow, and only in their assigned buildings.
+- **Tenant**: monthly tenants, by invitation. They see only their own room, bills, payments and requests.

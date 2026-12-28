@@ -1,12 +1,12 @@
 # Maintenance Module
 
-The complete design of the Maintenance module of DAMS (Dormitory and Apartment Management System), as of December 25, 2026. It is the only module in the Operations group.
+The complete design of the Maintenance module of DAMS (Dormitory and Apartment Management System), as of December 29, 2026. It is the only module in the Operations group.
 
-**Status:** design agreed for now and open to revision. Nothing in this module has been built yet, and no design questions are open.
+**Status:** design final for now, approved by the project owner on December 29, 2026. It may be revised later. Nothing in this module has been built yet. This document includes every fix from the [design review](design-review.md).
 
 ## Background
 
-Read this section first if you are new to the project, whether you are a teammate or an AI assistant.
+Read this section first if you are new to the project, whether you are a person or an AI assistant.
 
 DAMS is a web system for owners of dormitories and apartments in the Philippines. It is a student capstone project. Each owner has their own installation. The technology and coding rules are in [tech-stack.md](tech-stack.md). Rooms and beds are in [properties-and-rooms.md](properties-and-rooms.md), and tenants and stays are in [tenancy.md](tenancy.md).
 
@@ -22,7 +22,7 @@ Management is a staff supervisor, such as a caretaker. It is not an admin.
 
 ### Approval areas
 
-Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. An admin who covers an area may approve their own request, and the log marks it "self-approved".
+Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. An admin who covers an area may approve their own request, and the log marks it "self-approved". Some money requests always need a second admin; see [foundation.md](foundation.md#sensitive-money-needs-a-second-admin).
 
 Maintenance work itself needs no approval. Only the money connected to it does, and that belongs to the Financial area.
 
@@ -75,7 +75,7 @@ This module records every repair and cleaning job: who reported it, who is respo
 | Approving and recording repair costs | Expenses |
 | Charging a tenant for damage, and rent credit | Billing |
 | Marking a room or bed Under maintenance | Properties & Rooms |
-| Moving a tenant to another room | Room Assignments |
+| Moving a tenant to another room, also temporarily | Room Assignments |
 | Reading electric and water meters | Utilities |
 | Sending alerts and reminders | Notifications |
 
@@ -136,6 +136,7 @@ A tenant sees the stage and the reason for their own request in the portal.
 - For an Emergency, the portal also tells the tenant to **call**, because a notification may not be seen at night.
 - Management or an admin can change the target date of one task, with a reason.
 - The target date starts again from that day when a task is sent back or its urgency changes.
+- A worker can put a task On hold **once, for up to 7 days**. A second hold, a longer one or a later date needs Management or an admin to allow it. Until then, the task stays In progress. Waiting for an expense approval does not count.
 - A task is Late after its target date. A task On hold is Late only after its expected date.
 - Management and admins receive one daily list of late tasks.
 
@@ -148,7 +149,7 @@ Staff can act only in their assigned buildings. Every action is recorded in the 
 | Report a problem | Any staff member, any admin, tenants through the portal | Staff may report whatever their role is. Tenants may also report problems in shared areas |
 | Assign or reassign a task | Management, admins | One worker per task, whose role allows that type of work |
 | Take an unassigned task | Workers | Must match their role and buildings |
-| Update a task's stage | The worker, Management, admins | On hold needs a reason and an expected date |
+| Update a task's stage | The worker, Management, admins | On hold needs a reason and an expected date. See the [hold limit](#urgency-and-target-dates) |
 | Schedule a visit | The worker | See [Entering an occupied room](#entering-an-occupied-room) |
 | Record an outside repairman | The worker | The worker stays responsible |
 | Request an expense | The repair worker, Management, admins | Financial approval, under the Expenses rules |
@@ -161,6 +162,7 @@ Staff can act only in their assigned buildings. Every action is recorded in the 
 | Cancel own request | The tenant | Only before work starts |
 | Set up, change or pause a repeating task | Management, admins | None |
 | Mark a room or bed Under maintenance | Admins only | Reason and end date |
+| Confirm that a room or bed reported as unsafe is safe | Admins only | Reason |
 
 If one person reports, does and checks the same work, it is allowed but marked **"same person"** for admins to review.
 
@@ -201,10 +203,10 @@ For daily guests and tenants without an account, staff file the report and recor
 ### A repair that costs money
 
 1. Leo enters the item and amount inside the task. The task goes On hold: "Waiting for approval".
-2. A Financial-area admin approves the expense, and Leo is notified to continue.
+2. A Financial-area admin approves the expense, and Leo is notified to continue. The approved amount is the most he may spend.
 3. If it is rejected, Leo and Management see the reason. Management decides whether to try another way or cancel the task.
 
-The cost is entered once and also counts in Expenses. Each task shows its total cost. In an Emergency, the expense may be paid first and recorded within 24 hours. It is still approved or rejected afterwards.
+After buying, Leo enters the actual cost and the receipt. If it costs more than approved, the extra needs a new approval; see [money.md](money.md#the-actual-cost). The cost is entered once and also counts in Expenses. Each task shows its total cost. In an Emergency, the expense may be paid first and recorded within 24 hours. It is still approved or rejected afterwards.
 
 ### An outside repairman
 
@@ -224,8 +226,8 @@ In a shared room, every tenant with a portal account is notified. The rental con
 
 1. The reporter answers "No" to "Can the bed or room still be used safely?"
 2. All admins are notified at once. An admin can mark it Under maintenance from the task.
-3. Until then, staff see a warning if they try to reserve it or check someone in.
-4. If someone lives there, staff are reminded to offer a temporary room.
+3. From the report on, DAMS **blocks** new reservations, move-ins, check-ins, transfers and temporary moves into it. The block ends only when an admin marks it Under maintenance, or confirms that it is safe, with a reason. Finishing or cancelling the task does not end it.
+4. If someone lives there, staff are reminded to offer a temporary room, using a [temporary move](tenancy.md#temporary-move).
 5. When the task is Done, the admins are asked to make the bed or room available again. DAMS never does this by itself.
 
 **Rent credit.** If no temporary room is available, or the tenant declines it, Billing credits the full days the room could not be used. The days count from the report, not from when an admin marked the room. The room must still be marked Under maintenance, and a Financial-area admin approves the credit.
@@ -247,7 +249,7 @@ Workers can never charge a tenant. In a shared room, if nobody is identified as 
 
 ### Cleaning
 
-- DAMS creates a cleaning task after every move-out, daily check-out and transfer. It covers the bed, or the whole room if the room is now empty.
+- DAMS creates a cleaning task after every move-out, daily check-out and transfer, and when a tenant returns from a temporary move. It covers the bed, or the whole room if the room is now empty.
 - If a new person arrives before the cleaning is done, DAMS shows a warning but does not block the check-in. Staff confirm the bed is clean or offer another one.
 
 ### Repeating tasks
@@ -270,6 +272,7 @@ All of these can be changed in Settings.
 | Target for a Normal task | 3 days |
 | Target for an Emergency | 1 day |
 | Second alert for an Emergency nobody has taken | 1 hour |
+| Longest hold a worker can set | 7 days |
 | Time to answer Fixed or Not fixed | 3 days |
 | Notice for a visit the owner needs | 24 hours |
 
@@ -277,7 +280,7 @@ All of these can be changed in Settings.
 
 **A late task.** Ana's faucet is reported on March 2 as Normal, so its target date is March 5. On March 4, Leo puts it On hold until March 6 because a part is arriving. It becomes Late on March 7 if he has not continued.
 
-**A broken bed at night.** At 9 PM, Marco from the Front Desk reports that the frame of Bed C collapsed and that it is not safe. All admins are notified. Before an admin responds, a guest asks for a bed. DAMS warns Marco about Bed C, so he offers Bed F.
+**A broken bed at night.** At 9 PM, Marco from the Front Desk reports that the frame of Bed C collapsed and that it is not safe. All admins are notified. Before an admin responds, a guest asks for a bed. DAMS blocks Bed C, so Marco offers Bed F.
 
 **Rent credit.** Ana pays ₱3,000 a month. She reports a flooded room on the evening of March 2. An admin marks it Under maintenance on March 4, and it is usable again on the morning of March 7. No temporary room is available. The full unusable days are March 3 to 6, so the credit is ₱3,000 × 4 ÷ 30 = ₱400. Counting from the admin's action would have given her less.
 
@@ -294,9 +297,11 @@ All of these can be changed in Settings.
 | One worker per task | It is always clear who to ask |
 | Only two urgency levels | More levels are harder to choose between |
 | Workers can take tasks themselves | Work continues when Management is off duty |
+| Long or repeated holds need permission | A worker could otherwise keep moving the date so the task is never Late |
 | The reporter checks the repair | They know whether the problem is really gone |
 | Workers cannot charge tenants | The person who finds the damage should not also decide the bill |
 | Unfinished cleaning warns but does not block | The bed may be clean even if nobody updated the task |
+| An unsafe bed is blocked, not only warned about | A guest could be hurt. A false report costs less than an injury |
 | Rent credit counts from the report | A tenant should not lose money because an admin was late |
 | Two checkboxes for repair and cleaning work | A role can do the work without being able to assign it to others |
 

@@ -1,6 +1,6 @@
 # DAMS Tech Stack
 
-The final technology stack for DAMS and the rules the team follows when coding with it. Decided December 2026.
+The final technology stack for DAMS and the rules to follow when coding with it. Decided December 2026.
 
 Read this before you start working on any module.
 
@@ -22,14 +22,14 @@ Read this before you start working on any module.
 | Security | `express-rate-limit` | Blocking repeated failed logins |
 | Security | CSRF tokens | Blocking forged requests from other websites |
 | Email | Nodemailer + Gmail app password | Invitations and notifications |
-| Uploads | `multer` | Tenant ID documents, profile photos |
+| Uploads | `multer` | Tenant IDs, profile photos, payment proofs, expense receipts, signed papers and repair photos |
 | Scheduled tasks | `node-cron` | Deadline-based automatic actions |
 | Receipts and reports | Print CSS (browser print / Save as PDF) | Printable receipts and reports |
 | Export | CSV | Exporting records for Excel |
 | Configuration | `dotenv` | Loading settings from `.env` |
 | Logging | `morgan` | Request logging during development |
 | Development | `nodemon` | Auto-restart on code changes |
-| Tools | Visual Studio Code, Git, GitHub | Editing, version control, collaboration |
+| Tools | Visual Studio Code, Git, GitHub | Editing and version control |
 
 Optional, only if needed later: **PDFKit** (real PDF files) and **ExcelJS** (formatted `.xlsx` exports).
 
@@ -42,7 +42,7 @@ DAMS uses **plain HTML pages + a JSON API**:
 3. The server checks the user's login and permissions, queries MySQL, and returns JSON.
 4. The page displays the data.
 
-We do not use server-side templates (EJS or similar).
+DAMS does not use server-side templates (EJS or similar).
 
 ## Locale
 
@@ -52,12 +52,12 @@ We do not use server-side templates (EJS or similar).
 
 ## Environment
 
-- Development runs on **localhost** (`http://localhost:3000`), with each team member using their own MySQL 8.
-- Each member keeps their own `.env` file. **Never commit `.env`.** Copy `.env.example` instead.
+- Development runs on **localhost** (`http://localhost:3000`), with MySQL 8 on the same computer.
+- Passwords and secrets are kept in the `.env` file. **Never commit `.env`.** Copy `.env.example` instead.
 - Publishing online (free subdomain or paid domain) will be decided near the end of development.
 - Budget: free tools only.
 
-## Team rules
+## Coding rules
 
 ### Security
 
@@ -95,5 +95,5 @@ We do not use server-side templates (EJS or similar).
    003_add_phone_to_users.sql
    ```
    Never create or change tables by hand in MySQL Workbench.
-10. **Never edit a migration file after it is pushed.** Teammates have already applied it. To fix a mistake, add a new migration.
-11. **After pulling from GitHub, run the migrate command** so your database matches everyone else's. (The migrate command is added when development starts.)
+10. **Never edit a migration file after it has been used on a database.** The database would no longer match the file. To fix a mistake, add a new migration.
+11. **After getting new code from GitHub, run the migrate command** so the database matches it. (The migrate command is added when development starts.)

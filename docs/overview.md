@@ -1,8 +1,8 @@
 # Overview Modules: Dashboard and Reports
 
-The complete design of the two Overview modules of DAMS (Dormitory and Apartment Management System), as of December 26, 2026.
+The complete design of the two Overview modules of DAMS (Dormitory and Apartment Management System), as of December 29, 2026.
 
-**Status:** design agreed for now and open to revision. Nothing in these modules has been built yet. No design questions are open. One tax question still needs an accountant; see [Still needs advice](#still-needs-advice).
+**Status:** design final for now, approved by the project owner on December 29, 2026. It may be revised later. Nothing in these modules has been built yet. One tax question still needs an accountant; see [Still needs advice](#still-needs-advice). This document includes every fix from the [design review](design-review.md).
 
 ## Summary
 
@@ -16,7 +16,7 @@ The complete design of the two Overview modules of DAMS (Dormitory and Apartment
 
 ## Background
 
-Read this section first if you are new to the project, whether you are a teammate or an AI assistant.
+Read this section first if you are new to the project, whether you are a person or an AI assistant.
 
 DAMS is a web system for owners of dormitories and apartments in the Philippines. It is a student capstone project. Each owner has their own installation. The technology and coding rules are in [tech-stack.md](tech-stack.md).
 
@@ -41,7 +41,7 @@ Management is a staff supervisor, such as a caretaker. It is not an admin.
 
 ### Approval areas
 
-Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. An admin who covers an area may approve their own request, and it is marked "self-approved".
+Major changes are approved by an admin who covers the matching area: **Financial**, **Property** or **Tenancy**. An admin who covers an area may approve their own request, and it is marked "self-approved". Some money requests always need a second admin; see [foundation.md](foundation.md#sensitive-money-needs-a-second-admin).
 
 ### Terms
 
@@ -60,8 +60,8 @@ Major changes are approved by an admin who covers the matching area: **Financial
 | **Payment proof** | A screenshot of a GCash or bank payment, waiting for someone to check the real account |
 | **Overdue** | A label DAMS puts on a bill that is still unpaid after the allowed days |
 | **Uncollectible** | A former tenant's unpaid balance that an admin marked as unlikely to be paid, with Financial approval |
-| **Rental month** | Exactly 30 days, counted from the tenant's move-in date |
-| **Voided stay** | A stay that an admin marked as wrong, with a reason |
+| **Rental month** | Exactly 30 days, counted from the tenant's move-in date, or from the reserved date if they arrive later |
+| **Voided stay** | A stay that was marked as wrong, with a reason and Tenancy approval |
 
 ### Using this document
 
@@ -146,6 +146,7 @@ Income counts when money is **received**, not when a bill is issued. The total b
 | Reservation cancelled late | Only the part the owner keeps, on the day of the cancellation |
 | Deposit | Only the part kept at move-out for unpaid bills or damage |
 | Unidentified payment | After an admin matches it to a tenant |
+| Opening records | Never. A later payment of an old balance counts on its official date |
 | Owner added money | Never |
 | Uncollectible balance | Never, unless the tenant later pays |
 
@@ -163,7 +164,8 @@ Credit used on a bill counts as income only if real money was behind it. Each ex
 
 ## What counts as an expense
 
-- Only approved expenses count, on the day they are approved.
+- Only approved expenses count, on the day they are approved. If the actual cost is lower, the difference counts on the day it is entered.
+- Emergency expenses that were paid but are still waiting for approval are on their own line, "Paid, not approved yet". They are not in the total, but the owner can see that the profit may be lower.
 - Owner withdrawals are not expenses. They are shown separately.
 - Moving cash to the bank, to an admin or to petty cash is a transfer, not an expense.
 
@@ -230,7 +232,7 @@ This table follows from the starter roles' access. If an admin changes a role, i
 
 | Report | Shows | Time |
 |---|---|---|
-| **Income and Expenses** | Income by type: rent, utilities, daily stays, damage charges and kept reservation money. Refunds and corrections. Expenses by category. What is left. Total billed, owner withdrawals and money the owner added are separate | Period |
+| **Income and Expenses** | Income by type: rent, utilities, daily stays, damage charges and kept reservation money. Refunds and corrections. Expenses by category. What is left. Emergency expenses paid but not approved yet, total billed, owner withdrawals and money the owner added are separate | Period |
 | **Collections** | Each payment with its receipt number, method, receiver, real date and official date. Totals for each method. Refunds given | Period |
 | **Unpaid Balances** | Each tenant's unpaid bills by days late: not yet due, 1–30, 31–60, 61–90 and over 90. Uncollectible balances are separate | One date |
 | **Money Held** | The four kinds in [Money Held](#money-held) | One date |
@@ -250,7 +252,7 @@ A tenant's two rent payments can fall in the same calendar month, because rental
 
 ## Days late
 
-Days late are counted from the day a bill is marked **Overdue**, which is day 1. Before that, the bill is under "not yet due", even if the asked payment date has passed. This way the report always matches the label on the bill.
+Days late are counted from the day a bill is marked **Overdue**, which is day 1. Before that, the bill is under "not yet due", even if the asked payment date has passed. This way the report always matches the label on the bill. If a rejected payment proof delayed the label, the days are counted from the date the bill would normally have been marked.
 
 For a rental month starting January 21, the tenant is asked to pay by January 20 and the bill becomes Overdue on January 26. If it is still unpaid on January 30, it is 5 days late.
 
@@ -273,7 +275,7 @@ These are the starting settings. Admins can change them for any role, except tha
 Two limits always apply:
 
 - **Income and Expenses opened by staff** leaves out salaries, owner withdrawals and shared costs, and says "Not the full total". Only admins may see those amounts.
-- **Collections hides a cashier's cash total for the current shift** until they submit their cash count. The count must be honest, so they cannot see the expected total first.
+- **Collections hides a person's own cash total** until they submit their cash count. This includes admins. The count must be honest, so they cannot see the expected total first.
 
 ## Which past reports can change
 
@@ -287,6 +289,7 @@ Two limits always apply:
 **Occupied nights ÷ possible nights.** Ten beds for 30 nights is 300 possible nights. If 240 were occupied, occupancy is 80%.
 
 - Beds and whole rooms have separate percentages, because one bed is not equal to one family unit.
+- A tenant on a [temporary move](tenancy.md#temporary-move) is counted once, in the room where they sleep.
 - Rooms and beds marked "Not available for rent" are left out.
 - Rooms and beds marked "Under maintenance" stay in, so the owner sees what repairs cost in empty nights.
 
@@ -299,10 +302,17 @@ It lists:
 - Transactions and tasks marked "same person"
 - Emergency expenses and expenses marked "No receipt"
 - Payments marked "Recorded late", and skipped paper receipt numbers
-- Cash count differences
+- Cash count differences and missing counts
 - Voided stays
 - Cancellations caused by the owner
 - Warnings that an admin allowed, such as a tenant with an unpaid balance
+- Other decisions an admin made alone:
+  - Notice or move-out dates in the past
+  - Deposits that are not the default, or kept at the old amount
+  - "Different person" chosen for a record with a warning
+  - Rent increases above the cap, or a second one within a year
+  - A reported room confirmed as safe, or a "dangerous" room found not dangerous
+  - Room meters confirmed above the company bill
 
 An admin marks an item **Reviewed**, with an optional note. DAMS saves their name and the date. The original record does not change.
 
@@ -402,7 +412,7 @@ None of these needs approval.
 | Shared costs | | ₱6,000 | −₱6,000 |
 | **Whole business** | **₱90,000** | **₱51,000** | **₱39,000** |
 
-**A corrected stay.** Ana was recorded in Bed A for January, but she was in Bed B. In February an admin voids the wrong stay and the correct one is created. January's Occupancy report now shows Bed B. A printout made earlier still shows Bed A, and its date explains why.
+**A corrected stay.** Ana was recorded in Bed A for January, but she was in Bed B. In February an admin asks to void the wrong stay. After Tenancy approval, the correct one replaces it. January's Occupancy report now shows Bed B. A printout made earlier still shows Bed A, and its date explains why.
 
 # Why these rules were chosen
 
@@ -437,4 +447,4 @@ None of these needs approval.
 
 An accountant should confirm whether counting income when it is received is right for the owner's taxes. DAMS does not compute taxes. Other questions for advisers are in [legal-basis.md](legal-basis.md).
 
-Approvals, Notifications, Settings, Users & Roles, Authentication and the Activity Log do not have their own documents in this folder yet. If a question depends on one of them, ask the project owner.
+Authentication, Users & Roles, Approvals, Notifications, the Activity Log and Settings are described in [foundation.md](foundation.md).
