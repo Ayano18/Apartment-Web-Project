@@ -43,6 +43,7 @@ Major changes are approved by an admin who covers the matching area: **Financial
 | **Tenant record** | The profile of a person. Every tenant has one |
 | **Tenant account** | The portal login. Optional |
 | **Stay** | One tenant in one room or bed, with a start date, an end date and a saved rate |
+| **Tenancy** | One unbroken rental by one tenant, from move-in to move-out. Transfers add stays and renewals add contracts, but a tenancy has one deposit and one set of billing dates |
 | **Main tenant** | The person responsible for the bills of a whole room |
 | **Occupant** | Another person living in a whole room with the main tenant |
 | **Bed spacer** | A person who rents one bed in a shared room |
@@ -387,7 +388,7 @@ Used when the owner needs the room back and the tenant did nothing wrong, such a
 
 - An admin requests it with a reason. It needs Tenancy approval and at least **30 days' notice**. If the notice is given in person, a [signed copy](foundation.md#when-a-notice-does-not-arrive) is needed.
 - It is not allowed during a fixed contract.
-- For a **covered room**, the admin must choose a legal reason. If the owner needs it for personal use, the contract must have ended and at least **3 months' notice** is required.
+- For a **covered room**, the admin must choose a legal reason: the owner needs it for personal use, an official order requires repairs, or the contract has expired. If the owner needs it for personal use, the contract must have ended and at least **3 months' notice** is required.
 - Unused paid days are returned with Financial approval. DAMS first suggests the last day of the paid month.
 
 ### Evicted

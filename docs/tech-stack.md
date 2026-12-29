@@ -13,7 +13,7 @@ Read this before you start working on any module.
 | Frontend | Chart.js | Dashboard charts |
 | Backend | Node.js | Server-side JavaScript runtime |
 | Backend | Express 5 | Web server and JSON API |
-| Database | MySQL 8 | All system data |
+| Database | MySQL 9.7 LTS | All system data |
 | Database | `mysql2` | Database driver, parameterized queries |
 | Sessions | `express-session`, `express-mysql-session` | Login sessions stored in MySQL |
 | Security | `bcryptjs` | Password hashing |
@@ -52,7 +52,7 @@ DAMS does not use server-side templates (EJS or similar).
 
 ## Environment
 
-- Development runs on **localhost** (`http://localhost:3000`), with MySQL 8 on the same computer.
+- Development runs on **localhost** (`http://localhost:3000`), with MySQL 9.7 LTS on the same computer. DAMS answers only this computer, unless `HOST` in `.env` says otherwise.
 - Passwords and secrets are kept in the `.env` file. **Never commit `.env`.** Copy `.env.example` instead.
 - Publishing online (free subdomain or paid domain) will be decided near the end of development.
 - Budget: free tools only.
@@ -96,4 +96,4 @@ DAMS does not use server-side templates (EJS or similar).
    ```
    Never create or change tables by hand in MySQL Workbench.
 10. **Never edit a migration file after it has been used on a database.** The database would no longer match the file. To fix a mistake, add a new migration.
-11. **After getting new code from GitHub, run the migrate command** so the database matches it. (The migrate command is added when development starts.)
+11. **After getting new code from GitHub, run `npm run migrate`** so the database matches it. It applies only the files that the database does not have yet.

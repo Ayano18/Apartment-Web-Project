@@ -70,7 +70,8 @@ If you find a new gap while coding, ask the project owner before choosing a rule
 
 ## Code that does not follow the design
 
-Fix these when coding starts.
+All three are fixed (December 29, 2026).
 
-- `backend/config/database.js` has `decimalNumbers: true`, which reads money as ordinary decimal numbers. The [money rules](tech-stack.md#money) do not allow this.
-- `backend/app.js` keeps everyone logged in for 8 hours. The limits are in [foundation.md](foundation.md#logging-in).
+- `backend/config/database.js` read money as ordinary decimal numbers (`decimalNumbers: true`). Money now stays text or whole centavos, as the [money rules](tech-stack.md#money) say.
+- `backend/app.js` let the login library create the `sessions` table. The migrations create it now.
+- `backend/app.js` kept everyone logged in for 8 hours. It now uses the limits in [foundation.md](foundation.md#logging-in).

@@ -384,7 +384,7 @@ DAMS never asks for a PIN, one-time code or account password. Proof screenshots 
 | Extra money | Becomes credit for the next bill. For cash, change is given |
 | A paid bill is reversed | The money becomes credit |
 | Someone else pays | The receipt is in the tenant's name and shows who paid |
-| The sender is unknown | It goes to the "Unidentified" list until an admin matches it with proof |
+| The sender is unknown | It goes to the "Unidentified" list until an admin matches it with proof, or [returns it](#returning-money) |
 
 Unused credit is returned at move-out.
 
@@ -409,6 +409,7 @@ Unused credit is returned at move-out.
 - **Cash:** the Cashier gives it and the tenant signs.
 - **GCash or bank:** an admin sends it to the tenant's own account and records the reference number.
 - DAMS calculates the amount. Refunds that follow the set rules need no extra approval. Special cases need Financial approval.
+- **Unidentified money** that belongs to no tenant can be returned to its sender, with a reason and Financial approval. An admin sends it back to the account it came from and records the reference number. It was never income, so it is not a refund in the reports.
 
 ## Checking the money
 
@@ -467,7 +468,7 @@ An approval sets the **most** that may be spent. After spending, the person ente
 ## Where the money comes from
 
 - **Never from tenant payments** in the cashier's drawer.
-- **Petty cash:** a separate fund with a fixed amount, such as ₱2,000. Cash plus approved and waiting spending must equal that amount. A rejected expense does not count, so the fund shows as short until it is settled. An admin refills it. Changing the fixed amount needs Financial approval.
+- **Petty cash:** one or more separate funds. Each fund has one holder, who is an admin or a person in Management, and its own fixed amount, such as ₱2,000. The cash in a fund plus its approved and waiting spending must equal that amount. A rejected expense does not count, so the fund shows as short until it is settled. An admin refills it. Opening a fund or changing its amount needs Financial approval.
 - **Staff's own money:** one expense, marked "To be repaid". It becomes "Repaid" after an admin pays and the person signs. The repayment is not a second expense.
 - **A tenant's own money for an urgent repair:** an admin who covers Financial reviews the receipt and photos. If approved, the tenant chooses cash or credit on the next bill.
 
@@ -549,7 +550,7 @@ An approval sets the **most** that may be spent. After spending, the person ente
 
 **A live-in caretaker.** The shared bill is ₱6,000. Nine tenants and one caretaker stayed 30 days each, or 300 days at ₱20. Each tenant pays ₱600, and the owner pays ₱600 for the caretaker.
 
-**Missed reading.** The last three months were 48, 50 and 52 kWh, so 50 kWh is billed as an estimate. The next reading shows 95 kWh for both months, so the next bill charges 45 kWh.
+**Missed reading.** The last three months were 48, 50 and 52 kWh, so 50 kWh is billed as an estimate. The next reading shows 95 kWh for both months, so the next bill charges 45 kWh. If it showed only 30 kWh, the next bill would charge nothing, and the 20 kWh already paid would be taken off the month after.
 
 **Actual cost.** ₱4,500 is approved for a water pump, but it costs ₱4,200. The receipt is uploaded, ₱300 is returned, and the expense becomes ₱4,200.
 
@@ -585,16 +586,16 @@ An approval sets the **most** that may be spent. After spending, the person ente
 | Waiting time before Uncollectible | 90 days after move-out |
 | Reminder for an unchecked proof | 1 day |
 | Time to record an emergency expense | 24 hours |
-| Set by the owner | Refund rules, rent increase cap, price list, meter reading date, weekly check day, petty cash amount, expense categories |
+| Set by the owner | Refund rules, rent increase cap, price list, meter reading date, weekly check day, petty cash funds and their amounts, expense categories |
 
-The refund rules, price list and petty cash amount need Financial approval to change. The full list of settings is in [foundation.md](foundation.md#settings-list).
+The refund rules, price list and petty cash amounts need Financial approval to change. The full list of settings is in [foundation.md](foundation.md#settings-list).
 
 # Connections with other modules
 
 | Module | Connection |
 |---|---|
 | Users & Roles | Roles, assigned buildings, and permissions to see balances and confirm GCash or bank payments |
-| Approvals | Reversals, expenses, special refunds, unlisted damage charges, owner withdrawals, and changes to the price list or petty cash amount. See [foundation.md](foundation.md#what-needs-approval) |
+| Approvals | Reversals, expenses, special refunds, unlisted damage charges, owner withdrawals, and changes to the price list or a petty cash amount. See [foundation.md](foundation.md#what-needs-approval) |
 | Properties & Rooms | Rates, reservations, refund rules and Under maintenance status |
 | Room Assignments | Start and end of a stay, transfers, contracts and the room checklist |
 | Tenant Portal | Shows bills, receipts and the deposit; receives proofs of payment |

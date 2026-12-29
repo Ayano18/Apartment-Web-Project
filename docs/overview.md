@@ -182,7 +182,7 @@ Credit used on a bill counts as income only if real money was behind it. Each ex
 | Deposits and their bank interest | They are returned, or part is kept for unpaid bills or damage |
 | Credits | They are used on a bill or returned |
 | Reservations not started | The stay starts or the reservation is cancelled |
-| Unidentified money | It is matched to a tenant |
+| Unidentified money | It is matched to a tenant, or returned to its sender |
 
 DAMS warns if an owner withdrawal would leave less than the total of all four. It is a warning, not a block.
 

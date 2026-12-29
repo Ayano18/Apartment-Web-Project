@@ -69,6 +69,7 @@ The regulation period and covered amounts can be changed by later government res
 | Admins get a stronger alert at two unpaid rent bills | An early warning only. RA 9653, Section 9 makes three months of unpaid rent a ground for ejectment [1] | Supported |
 | An owner who needs a covered room for personal use must give three months' notice after the lease has expired | RA 9653, Section 9. The owner also may not rent the room to others for at least one year [1] | Supported |
 | Repairs are a reason to end a covered stay only with an official condemnation order | RA 9653, Section 9 [1] | Supported |
+| An expired contract is a reason to end a covered stay | RA 9653, Section 9 lists the expiration of the lease contract [1]. Whether this includes a stay that continued month-to-month was not researched | Needs advice |
 | A tenant may leave a dangerous room at once, without notice or approval first | Civil Code, Article 1660: the tenant may end the lease at once, by telling the owner, if the place is a serious and immediate danger to life or health [2] | Supported |
 | If an admin finds that the room was not dangerous, the unused rent is not returned | No basis found for who decides when the two sides disagree | Needs advice |
 | A stay ends if the tenant dies, and the deposit is released only to a proven representative of the heirs | Civil Code, Article 1311: contracts generally pass to the heirs, with exceptions [2] | Contract term |
@@ -129,18 +130,19 @@ Data privacy, website rules and the checks before publishing DAMS are in [legal-
 6. Who may receive a deceased tenant's deposit, and what proof is enough?
 7. When may staff enter an occupied room without permission, and is 24 hours' notice enough for other visits?
 8. If a tenant leaves because a room is dangerous and the owner disagrees, may the owner keep the unused rent, and what proof is needed?
+9. May the owner end a stay in a covered room only because the contract has expired, also after it continued month-to-month, and how much notice is needed?
 
 **ERC and the local water provider**
 
-9. May an owner charge tenants using room meters, and how may shared areas be charged?
+10. May an owner charge tenants using room meters, and how may shared areas be charged?
 
 **Accountant or the Bureau of Internal Revenue (BIR)**
 
-10. When must the owner issue an invoice for rent, and is one needed for a deposit?
-11. Which receipts are accepted for business expenses?
-12. How should owner withdrawals be recorded?
+11. When must the owner issue an invoice for rent, and is one needed for a deposit?
+12. Which receipts are accepted for business expenses?
+13. How should owner withdrawals be recorded?
 
-Questions 11 and 12 have not been researched. Whether an owner may cut electricity or water because of unpaid bills is also not researched, and DAMS has no feature for it.
+Questions 12 and 13 have not been researched. Whether an owner may cut electricity or water because of unpaid bills is also not researched, and DAMS has no feature for it.
 
 ## Sources
 

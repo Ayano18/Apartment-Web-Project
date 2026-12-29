@@ -197,7 +197,7 @@ Admins always have every permission. "Export or print data" covers reports and l
 | **Maintenance** | Takes repair tasks, reads meters, requests expenses and sees its own |
 | **Cleaning** | Takes cleaning tasks |
 
-- **Every role** sees the rooms in its buildings, can report a problem, and can record an emergency expense the person paid with their own money.
+- **Every role** sees the rooms in its buildings, without the names of tenants and guests unless it can view tenants, can report a problem, and can record an emergency expense the person paid with their own money.
 - **No starter role** has the export, activity log or payment confirmation permission. An admin adds those on purpose.
 
 Management is a staff supervisor, such as a caretaker. It is not an admin.
@@ -284,11 +284,12 @@ If nobody else covers Financial, the requester first gives the area or temporary
 | **Financial** | Every expense, any amount spent above what was approved, and the electric or water company's bill |
 | | Reversing a bill, a payment or an approved expense |
 | | Special refunds and credits, including repaying a tenant's urgent repair |
+| | Returning unidentified money to its sender |
 | | Damage charges that are not on the price list |
 | | Marking a balance uncollectible |
 | | Owner withdrawals. [Second admin needed](#sensitive-money-needs-a-second-admin) |
 | | Adding a payment account, or changing its name or number. Second admin needed |
-| | Changing the refund rules, the price list, the petty cash amount, or how utilities are charged |
+| | Changing the refund rules, the price list, or how utilities are charged. Opening a petty cash fund or changing its amount |
 | **Property** | Adding, archiving or restoring properties, buildings, floors, rooms and beds |
 | | Changing a rate, capacity, room type, the male, female or mixed setting, or whether the Rent Control Act covers a room |
 | | Marking a room Not available for rent, and making it available again |
@@ -345,7 +346,7 @@ A free Gmail account can send only about 500 emails a day, which is another reas
 | **People who can confirm payments, and admins** | Payment proof not checked after 1 day |
 | **Staff** | Result of their own request. Task given to them. Guest staying past check-out. Move-out date passed. Reserved guest did not arrive. Reservation lost because someone else paid first, so staff can contact the guest. Repaired room ready for a tenant on a temporary move. Minor tenant turned 18 |
 | **Management and admins** | Monthly expense ready to complete |
-| **Tenants** | New bill, receipt, rejected proof, overdue bill. Bill or payment reversed. Rate or utility charge change. Rental month about to end. Contract ending. Room visit. Repair update. Decision about a dangerous room they left. Result of their request. Announcements |
+| **Tenants** | New bill, receipt, rejected proof, overdue bill. Bill or payment reversed. Rate or utility charge change. A change they were told about is cancelled. Rental month about to end. Contract ending. The owner is ending the stay. Room visit. Repair update. Decision about a dangerous room they left. Result of their request. Announcements |
 | **Guardians of minors** | Copies of bills, receipts, reversals and overdue notices, by email only |
 
 **Daily list**
@@ -448,7 +449,7 @@ The log can be searched by person, date, building, module and type of action.
 3. **Each setting has a lowest and highest value.** For example, a deposit is zero to two months' rent.
 4. **Security rules are not in Settings.** Password rules, login limits, waiting periods for admins and the rule that nobody can delete records are fixed.
 5. **A change applies only to new things.** Signed contracts, issued bills and paid reservations keep the values they started with.
-6. **One value applies to the whole business**, except how utilities are charged and the meter reading date, which belong to each building.
+6. **One value applies to the whole business**, except how utilities are charged and the meter reading date, which belong to each building, and the petty cash amount, which belongs to each fund.
 
 ## Settings list
 
@@ -459,7 +460,7 @@ The log can be searched by person, date, building, module and type of action.
 | **Contracts** | Default length (6 months). Shortest length (1 month). Ending reminder (30 days, or 7 for a 1-month contract). Move-out notice (30 days) |
 | **After move-out** | Final deposit settlement (30 days). Portal stays open (30 days). ID photo kept (1 month). Wait before Uncollectible (90 days). No contact before Abandoned (30 days) |
 | **Billing** | Rent bill issued (5 days before the month). Overdue (after the first 5 days). Days to pay utilities (7) and damage (7). Deposit (1 month's rent). Stronger alert (2 unpaid rent bills). Rent increase cap. Price list **[F]** |
-| **Payments and Expenses** | Payment accounts **[F]**. Unchecked proof reminder (1 day). Weekly check day. Time to record an emergency expense (24 hours). Expense categories. Petty cash amount **[F]** |
+| **Payments and Expenses** | Payment accounts **[F]**. Unchecked proof reminder (1 day). Weekly check day. Time to record an emergency expense (24 hours). Expense categories. Petty cash funds, each with a holder and an amount **[F]** |
 | **Utilities** | How each building is charged **[F]**. Meter reading date |
 | **Privacy** | Personal details of former tenants (5 years) and of people who never moved in (1 year). Signed papers, eviction documents and death documents (10 years). Pages opened (1 year) |
 | **Maintenance** | Normal task (3 days). Emergency (1 day). Second emergency alert (1 hour). Longest hold a worker can set (7 days). Time to answer Fixed or Not fixed (3 days). Visit notice (24 hours) |

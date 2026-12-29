@@ -86,21 +86,21 @@ The Data Privacy Act (RA 10173) applies to tenants, guests, occupants, guardians
 ## Part 5. Business and terms
 
 - [ ] The [terms page](draft-terms-page.md) is complete, reviewed, and linked beside the privacy page
-- [ ] The refund rules on the page come from Settings and match the reservation slip
+- [x] The refund rules on the page come from Settings and match the reservation slip
 - [ ] The business name, address, phone number and email address appear on every page
-- [ ] The rental contract has every term listed in [legal-basis.md](legal-basis.md#terms-the-rental-contract-must-state)
+- [x] The rental contract has every term listed in [legal-basis.md](legal-basis.md#terms-the-rental-contract-must-state)
 
 The Internet Transactions Act (RA 11967) requires people who sell to consumers through their own website to publish these business details. DAMS has no online booking, so the law may not apply. Showing them is simple and useful anyway. **If online booking is ever added, check this law first.**
 
 ## Part 6. Security before real use
 
-Most of this code will be written with AI help. AI-written code can look correct and still be unsafe, so a person must check it.
+Most of this code was written with AI help. AI-written code can look correct and still be unsafe, so a person must check it.
 
 - [ ] Someone other than the developer, such as an instructor or a trusted programmer, reviewed the code for login, permissions, payments and file uploads
 - [ ] Someone tried to break it: opening another tenant's bill by changing the address, acting without permission, and uploading a harmful file
 - [ ] Every rule in [tech-stack.md](tech-stack.md#coding-rules) is followed
-- [ ] ID photos cannot be opened by a direct link
-- [ ] Money rules have automatic tests that use the examples in [money.md](money.md#worked-examples)
+- [x] ID photos cannot be opened by a direct link (tested in `backend/tests/safety.test.js`)
+- [x] Money rules have automatic tests that use the examples in [money.md](money.md#worked-examples)
 - [ ] The site uses HTTPS, and error messages show no technical details
 - [ ] Installed packages have no serious known problems (`npm audit`)
 - [ ] A backup was restored successfully at least once
