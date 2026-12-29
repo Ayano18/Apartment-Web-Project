@@ -11,3 +11,10 @@ npm-debug.log*
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Private data: uploaded IDs and receipts, and backups
+uploads/
+uploads-before-*/
+backups/
+*.enc
+before-restore-*.sql
