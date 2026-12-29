@@ -8,7 +8,7 @@ The rules behind the design are in the module documents, starting with [foundati
 |---|---|
 | 1. Table list | **Approved** by the project owner on December 29, 2026 |
 | 2. Every table in detail | **Finished and tested** on December 29, 2026 |
-| 3. Migration files | **Written, tested and used** on the real `dams` database on December 29, 2026. These 30 files must not be edited anymore |
+| 3. Migration files | **Written, tested and used** on the real `dams` database on December 29, 2026. These 30 files must not be edited anymore. File 031 was added and tested later that day, and waits for `npm.cmd run migrate` |
 
 **Part 1. The design**
 
@@ -363,11 +363,11 @@ Signed papers, screenshots and photos are erased through `files`. Names, phone n
 
 ## Database logins
 
-A database login decides what a program may do in MySQL. The last migration file creates two MySQL roles. Each one has only the rights that the detail documents promise.
+A database login decides what a program may do in MySQL. File `030_create_login_rights.sql` creates two MySQL roles. Each one has only the rights that the detail documents promise.
 
 | Role | Used for |
 |---|---|
-| `dams_app` | The daily login. It never deletes, except in `sessions`, and changes only the listed columns of final records |
+| `dams_app` | The daily login. It never deletes, except in `sessions`, and changes only the listed columns of final records. It may read every table, also `migrations` (file 031), because it makes the nightly backup |
 | `dams_removal` | The nightly removal of personal data |
 
 **Right now, DAMS still uses the main MySQL login (`root`), which may do everything, so these limits are not active yet.** [Tutorial 9](#tutorial-9-use-the-limited-login-later) explains how to switch.
@@ -415,7 +415,7 @@ On the project owner's computer this was done on December 29, 2026.
    ```powershell
    npm.cmd run migrate
    ```
-   The last line should be `dams: 30 files applied`, or a higher number if there are newer files.
+   The last line should be `dams: 31 files applied`, or a higher number if there are newer files.
 6. Start DAMS and open http://localhost:3000:
    ```powershell
    npm.cmd run dev
@@ -685,7 +685,7 @@ Every change is a **new numbered file** in `database/migrations/`. Never edit a 
 **The steps**
 
 1. **Decide the rule first.** If the change adds or changes a rule of DAMS, update the module document, such as [money.md](money.md).
-2. **Write the new file** with the next number, such as `031_add_note_to_rooms.sql`. One file does one thing. See the three examples below.
+2. **Write the new file** with the next number, such as `032_add_note_to_rooms.sql`. One file does one thing. See the three examples below.
 3. **Update the documents:** the table in its detail document. For a new table, also the [table list](#table-list).
 4. **Test it.** Start the practice server ([Tutorial 5](#tutorial-5-practice-with-example-data)) and run `node database/tests/run.js`.
 5. **Back up** your real database ([Tutorial 7](#tutorial-7-back-up-and-restore)).
@@ -696,7 +696,7 @@ You can also describe the change to an AI assistant and ask it to follow this tu
 
 The next three files are only examples. They are not part of DAMS.
 
-**Example A. Add a column.** File `031_add_note_to_rooms.sql`:
+**Example A. Add a column.** File `032_add_note_to_rooms.sql`:
 
 ```sql
 -- A short note about a room, such as "near the stairs".
@@ -709,14 +709,14 @@ ALTER TABLE rooms ADD COLUMN note VARCHAR(255) NULL AFTER sex_setting;
 GRANT UPDATE (note) ON bills TO 'dams_app';
 ```
 
-**Example B. Add a row to a fixed list.** File `032_add_id_type_company_id.sql`. The first line must begin with `-- Starting rows`, because the tests look for it:
+**Example B. Add a row to a fixed list.** File `033_add_id_type_company_id.sql`. The first line must begin with `-- Starting rows`, because the tests look for it:
 
 ```sql
 -- Starting rows: one more kind of valid ID.
 INSERT INTO id_types (name) VALUES ('Company ID');
 ```
 
-**Example C. Add a table.** File `033_create_room_photos.sql`:
+**Example C. Add a table.** File `034_create_room_photos.sql`:
 
 ```sql
 -- Details: docs/database-properties-and-rooms.md
@@ -827,7 +827,7 @@ The nightly removal of old data gets its own login in the same way: `CREATE USER
 | Error 1064 after `exit` or `source` | MySQL 9.7 switches these commands off | Add `--commands` when you open `mysql.exe` |
 | The `msstore` source asks you to agree to terms | `winget` also wants to search the Microsoft Store | Type `Y`. Or type `N` and add `--source winget` to the command |
 | The shortcut "MySQL Workbench 8.0 CE" does not open | It belongs to the old, removed Workbench | Delete it and use the shortcut "MySQL Workbench" |
-| `031_... failed` during migrate | That file has a mistake. The files before it were used | Read the message. The file is not recorded yet, so you may still correct it. First remove what it already created, or [start over](#tutorial-8-start-over-with-an-empty-database) if all data is invented |
+| `032_... failed` during migrate | That file has a mistake. The files before it were used | Read the message. The file is not recorded yet, so you may still correct it. First remove what it already created, or [start over](#tutorial-8-start-over-with-an-empty-database) if all data is invented |
 
 **MySQL error numbers**
 
@@ -851,7 +851,7 @@ Tested on December 29, 2026 on a temporary MySQL 9.7.4 server, which was deleted
 
 | Test | Result |
 |---|---|
-| All 30 migration files, in order, on an empty database | Applied. The 103 tables are the same as the tested design |
+| All 31 migration files, in order, on an empty database | Applied. The 103 tables are the same as the tested design |
 | Foundation tables: 228 checks | All passed |
 | The other 76 tables: 475 checks, with 330 rows from the worked examples | All passed |
 | Starting rows, login rights and login library: 1,398 checks | All passed. The rights match the documents column by column |

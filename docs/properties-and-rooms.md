@@ -274,6 +274,7 @@ These are the default rules. The owner can change them in Settings.
 - **The days are counted back from check-in time.** If check-in is at 2 PM on March 10, a daily guest can cancel with a full refund until 2 PM on March 9.
 - **Refunds that follow the rules** need no approval. Anything extra needs a reason and Financial approval.
 - **Changing dates** is free before the cancellation deadline, and any price difference is paid or returned. After the deadline, it counts as a late cancellation and a new reservation, with the refundable amount used as credit.
+- **A tenant with more than one reservation** keeps the contract and deposit of the others when one ends or changes.
 - **A monthly guest who arrives late** gets no free days, because the first rental month starts on the reserved date. The bed is held no longer than the month already paid.
 - **When the owner is at fault**, the guest chooses another suitable bed or a full refund. No approval is needed if DAMS has proof, such as the bed being marked Under maintenance. Otherwise it needs Financial approval.
 

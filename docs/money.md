@@ -475,7 +475,7 @@ An approval sets the **most** that may be spent. After spending, the person ente
 ## Corrections
 
 - **Waiting for approval:** cannot be edited. The person withdraws it and sends a corrected copy, so an admin always approves exactly what they read.
-- **Approved:** reversed with Financial approval, then recorded correctly.
+- **Approved:** reversed with Financial approval, then recorded correctly. While the reversal waits, nobody can repay the expense or take it as credit. It can no longer be approved if tenants were billed from it in the meantime.
 - **Store refund:** a linked entry on the day the money is received.
 
 ## Owner's money
